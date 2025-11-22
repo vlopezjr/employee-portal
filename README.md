@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Employee Portal
 
-## Getting Started
+A Next.js employee portal application for Case Parts Company that integrates with the existing API service.
 
-First, run the development server:
+## Project Structure
 
+- **Frontend**: Next.js 16+ application (App Router) in the root directory
+- **API Integration**: Direct integration with existing API at `https://mydev.caseparts.com/core/api/`
+
+## Prerequisites
+
+- Node.js 18+ and npm
+- Access to the existing Case Parts API service
+- API Key for authentication
+
+## Setup Instructions
+
+### 1. Install Dependencies
+
+Install frontend dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure Environment Variables
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Create a `.env.local` file in the root directory:
+```env
+NEXT_PUBLIC_API_URL=https://mydev.caseparts.com/core/api
+NEXT_PUBLIC_API_KEY=your_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Note**: If you prefer to keep the API key server-side only for security, you can use Next.js API routes as a proxy (see CORS section below).
 
-## Learn More
+### 3. Run the Application
 
-To learn more about Next.js, take a look at the following resources:
+Start the development server:
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The application will be available at:
+- Frontend: http://localhost:3000
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Features
 
-## Deploy on Vercel
+- **Authentication**: JWT-based login system using existing API
+- **User Rights**: Parses and manages user permissions from JWT token
+- **Navigation Tree**: Collapsible navigation menu with categories (IT Tools, Sales, Benefits, Tools)
+- **Dashboard**: Main landing page with multiple information panels
+- **Holiday Schedule**: View 2025 holiday schedule
+- **Employee Manager**: Employee management interface
+- **Shipping Stats**: Shipping statistics by location (MPK, STL, SEA)
+- **CSR Stats**: Top 3 CSR performers by location
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Integration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The application integrates with the existing API service:
+
+- **Base URL**: `https://mydev.caseparts.com/core/api/`
+- **Login Endpoint**: `/authenticate/login` (requires API Key)
+- **Data Endpoints**:
+  - `/employee/users` - Employee/user data
+  - `/employee/holidays` - Holiday schedule
+  - `/employee/shipping-stats` - Shipping statistics
+  - `/employee/csr-stats` - CSR statistics
+
+### JWT Token Structure
+
+The JWT token contains:
+- User information (UserId, UserName, NickName)
+- User rights/permissions as a comma-separated string
+- Token expiration and issuer information
+
+## Development
+
+- Frontend uses CSS Modules for styling
+- JWT tokens are stored in localStorage
+- Authentication state is managed via React Context API
+- All API calls include JWT token in Authorization header
+- User rights are parsed from JWT and available throughout the app
+
+## CORS Handling
+
+If the existing API blocks CORS requests from the browser, you can create a Next.js API route proxy:
+
+1. Create `app/api/proxy/[...path]/route.js`
+2. Forward requests to the existing API with proper headers
+3. Keep API key server-side only
+
+## Notes
+
+- The application decodes JWT tokens to extract user rights and permissions
+- Employee data within the JWT is a JSON string that requires double parsing
+- All API endpoints require authentication via JWT token
+- The application is designed to match the original ASP.NET portal design

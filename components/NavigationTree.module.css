@@ -1,0 +1,74 @@
+.navigation {
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.tree {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category {
+  margin-bottom: 5px;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  padding: 8px 5px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  user-select: none;
+}
+
+.categoryHeader:hover {
+  background-color: #f5f5f5;
+}
+
+.expandIcon {
+  margin-right: 8px;
+  font-size: 10px;
+  color: #666;
+  width: 12px;
+  display: inline-block;
+}
+
+.categoryLabel {
+  flex: 1;
+}
+
+.items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-left: 20px;
+}
+
+.item {
+  margin: 2px 0;
+}
+
+.itemLabel {
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  user-select: none;
+}
+
+.itemLabel:hover {
+  background-color: #f9f9f9;
+}
+
+.checkbox {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
